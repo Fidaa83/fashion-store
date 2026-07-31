@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA | متجر الأزياء المتكامل</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-white font-sans">
+
+    <!-- Header / شريط التصفح -->
+    <header class="p-5 border-b border-slate-800 sticky top-0 bg-slate-900/90 backdrop-blur z-40">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-emerald-400">NOVA FASHION</h1>
+            
+            <nav class="hidden md:flex space-x-6 space-x-reverse text-sm text-slate-300">
+                <a href="#" class="hover:text-emerald-400">الرئيسية</a>
+                <a href="#products" class="hover:text-emerald-400">التشكيلة</a>
+                <a href="#features" class="hover:text-emerald-400">خدماتنا</a>
+            </nav>
+
+            <!-- زر سلة التسوق -->
+            <button onclick="toggleCart()" class="relative bg-slate-800 border border-slate-700 px-4 py-2 rounded-lg hover:border-emerald-400 transition flex items-center gap-2">
+                <span>🛒 السلة</span>
+                <span id="cart-count" class="bg-emerald-500 text-slate-950 font-bold text-xs px-2 py-0.5 rounded-full">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section / واجهة العرض -->
+    <section class="text-center py-16 px-4 max-w-4xl mx-auto">
+        <h2 class="text-4xl md:text-6xl font-extrabold mb-4">تشكيلة الموضة الجديدة 2026</h2>
+        <p class="text-slate-400 mb-8">تسوق أحدث التصاميم العالمية لكل العائلة: رجالي، نسائي، وأطفال بأعلى جودة وأفضل الأسعار</p>
+        <a href="#products" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-3 px-8 rounded-full transition inline-block">
+            استكشف التشكيلة الكاملة
+        </a>
+    </section>
+
+    <!-- Features Section / مميزات المتجر -->
+    <section id="features" class="py-8 border-y border-slate-800 max-w-6xl mx-auto px-6 my-6">
+        <div class="grid md:grid-cols-3 gap-6 text-center">
+            <button onclick="showFeatureDetails('shipping')" class="p-6 bg-slate-800/50 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-emerald-500/50 transition text-right md:text-center cursor-pointer group">
+                <div class="text-3xl mb-2 group-hover:scale-110 transition-transform inline-block">🚚</div>
+                <h4 class="font-bold text-lg mb-1 group-hover:text-emerald-400 transition">شحن سريع</h4>
+                <p class="text-slate-400 text-sm">توصيل مجاني لجميع الطلبات فوق 200 $ (اضغط للتفاصيل)</p>
+            </button>
+            <button onclick="showFeatureDetails('payment')" class="p-6 bg-slate-800/50 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-emerald-500/50 transition text-right md:text-center cursor-pointer group">
+                <div class="text-3xl mb-2 group-hover:scale-110 transition-transform inline-block">💳</div>
+                <h4 class="font-bold text-lg mb-1 group-hover:text-emerald-400 transition">دفع آمن ومضمون</h4>
+                <p class="text-slate-400 text-sm">دفع عند الاستلام أو بطاقات الائتمان (اضغط للتفاصيل)</p>
+            </button>
+            <button onclick="showFeatureDetails('return')" class="p-6 bg-slate-800/50 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-emerald-500/50 transition text-right md:text-center cursor-pointer group">
+                <div class="text-3xl mb-2 group-hover:scale-110 transition-transform inline-block">🔄</div>
+                <h4 class="font-bold text-lg mb-1 group-hover:text-emerald-400 transition">سياسة الإرجاع</h4>
+                <p class="text-slate-400 text-sm">إمكانية الاستبدال والإرجاع خلال 14 يوماً (اضغط للتفاصيل)</p>
+            </button>
+        </div>
+    </section>
+
+    <!-- Products Section / قسم المنتجات -->
+    <section id="products" class="py-12 max-w-6xl mx-auto px-6">
+        <h3 class="text-3xl font-bold mb-8 text-center text-emerald-400">جميع المنتجات</h3>
+        
+        <!-- أزرار الفلترة -->
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-4 mb-10">
+            <button id="btn-all" onclick="filterProducts('all')" class="filter-btn active-btn font-bold px-5 py-2.5 rounded-xl text-sm transition">الكل</button>
+            <button id="btn-men" onclick="filterProducts('men')" class="filter-btn font-bold px-5 py-2.5 rounded-xl text-sm transition">رجالي</button>
+            <button id="btn-women" onclick="filterProducts('women')" class="filter-btn font-bold px-5 py-2.5 rounded-xl text-sm transition">نسائي</button>
+            <button id="btn-kids" onclick="filterProducts('kids')" class="filter-btn font-bold px-5 py-2.5 rounded-xl text-sm transition">أطفال</button>
+        </div>
+
+        <!-- شبكة عرض المنتجات -->
+        <div id="product-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- المنتجات تُضاف بـ JS -->
+        </div>
+    </section>
+
+    <!-- Feature Info Modal / نافذة تفاصيل الميزة -->
+    <div id="feature-modal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-800 w-full max-w-md p-6 rounded-2xl border border-slate-700">
+            <div class="flex justify-between items-center pb-3 mb-4 border-b border-slate-700">
+                <h3 id="feature-title" class="text-xl font-bold text-emerald-400"></h3>
+                <button onclick="closeFeatureModal()" class="text-slate-400 hover:text-white text-2xl">&times;</button>
+            </div>
+            <p id="feature-description" class="text-slate-300 text-sm leading-relaxed mb-6"></p>
+            <button onclick="closeFeatureModal()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-2.5 rounded-xl transition">
+                فهمت ذلك
+            </button>
+        </div>
+    </div>
+
+    <!-- Cart Drawer / نافذة السلة -->
+    <div id="cart-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex justify-end">
+        <div class="bg-slate-800 w-full max-w-md h-full p-6 flex flex-col justify-between overflow-y-auto">
+            <div>
+                <div class="flex justify-between items-center pb-4 mb-4 border-b border-slate-700">
+                    <h3 class="text-xl font-bold text-emerald-400">سلة التسوق</h3>
+                    <button onclick="toggleCart()" class="text-slate-400 hover:text-white text-2xl">&times;</button>
+                </div>
+                <div id="cart-items" class="space-y-4">
+                    <!-- عناصر السلة -->
+                </div>
+            </div>
+            <div class="pt-4 border-t border-slate-700">
+                <div class="flex justify-between font-bold text-lg mb-4">
+                    <span>الإجمالي:</span>
+                    <span id="cart-total" class="text-emerald-400">0 $</span>
+                </div>
+                <button id="checkout-btn" onclick="openCheckout()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-3 rounded-xl transition">
+                    متابعة عملية الشراء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal / نافذة إتمام الدفع -->
+    <div id="checkout-modal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-800 w-full max-w-lg p-6 rounded-2xl border border-slate-700">
+            <div class="flex justify-between items-center pb-3 mb-4 border-b border-slate-700">
+                <h3 class="text-xl font-bold text-emerald-400">بيانات الطلب</h3>
+                <button onclick="closeCheckout()" class="text-slate-400 hover:text-white text-2xl">&times;</button>
+            </div>
+            <form id="checkout-form" onsubmit="submitOrder(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm text-slate-300 mb-1">الاسم الكامل</label>
+                    <input type="text" required class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-white focus:outline-none focus:border-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-sm text-slate-300 mb-1">رقم الهاتف</label>
+                    <input type="tel" required class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-white focus:outline-none focus:border-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-sm text-slate-300 mb-1">عنوان التوصيل</label>
+                    <input type="text" required class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-white focus:outline-none focus:border-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-sm text-slate-300 mb-1">طريقة الدفع</label>
+                    <select class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-white focus:outline-none focus:border-emerald-500">
+                        <option>الدفع عند الاستلام (Cash on Delivery)</option>
+                        <option>بطاقة ائتمانية (Credit / Debit Card)</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-3 rounded-xl transition mt-4">
+                    تأكيد وإرسال الطلب
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification / تنبيه الإضافة -->
+    <div id="toast" class="fixed bottom-5 left-5 bg-emerald-500 text-slate-950 px-4 py-2.5 rounded-lg font-bold shadow-lg hidden z-50">
+        تمت إضافة المنتج للسلة!
+    </div>
+
+    <style>
+        .active-btn {
+            background-color: #10b981 !important;
+            color: #020617 !important;
+        }
+        .filter-btn {
+            background-color: #1e293b;
+            color: #cbd5e1;
+        }
+        .filter-btn:hover {
+            background-color: #334155;
+            color: #ffffff;
+        }
+    </style>
+
+    <script>
+        // مصفوفة المنتجات بعد تدقيق وإصلاح جميع الروابط والصور 100%
+        const products = [
+            // --- قسم الرجالي ---
+            { id: 1, name: "جاكيت جينز عصري", category: "men", price: 120, image: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=600&auto=format&fit=crop" },
+            { id: 2, name: "قميص كاجوال كلاسيك", category: "men", price: 60, image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&auto=format&fit=crop" },
+            { id: 3, name: "بنطال جينز أزرق", category: "men", price: 85, image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600&auto=format&fit=crop" },
+            { id: 4, name: "هودي رمادي كاجوال", category: "men", price: 75, image: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=600&auto=format&fit=crop" },
+            { id: 5, name: "بدلة رسمية كلاسيكية", category: "men", price: 290, image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&auto=format&fit=crop" },
+
+            // --- قسم النسائي ---
+            { id: 6, name: "فستان صيفي أنيق", category: "women", price: 95, image: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=600&auto=format&fit=crop" },
+            { id: 7, name: "حقيبة يد جلدية فاخرة", category: "women", price: 150, image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&auto=format&fit=crop" },
+            { id: 8, name: "معطف شتوي طويل", category: "women", price: 210, image: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=600&auto=format&fit=crop" },
+            { id: 9, name: "بلوزة نسائية أنيقة", category: "women", price: 70, image: "https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=600&auto=format&fit=crop" },
+            { id: 10, name: "نظارة شمسية عصرية", category: "women", price: 110, image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&auto=format&fit=crop" },
+
+            // --- قسم الأطفال ---
+            { id: 11, name: "طقم أطفال صيفي", category: "kids", price: 45, image: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600&auto=format&fit=crop" },
+            { id: 12, name: "سترة أطفال شتوية", category: "kids", price: 55, image: "https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=600&auto=format&fit=crop" },
+            { id: 13, name: "فستان أطفال مريح", category: "kids", price: 40, image: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=600&auto=format&fit=crop" },
+            { id: 14, name: "حذاء رياضي للأطفال", category: "kids", price: 50, image: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=600&auto=format&fit=crop" },
+            { id: 15, name: "قبعة صيفية للأطفال", category: "kids", price: 25, image: "https://images.unsplash.com/photo-1533512930330-4ac257c86793?w=600&auto=format&fit=crop" }
+        ];
+
+        let cart = [];
+
+        function displayProducts(items) {
+            const container = document.getElementById('product-list');
+            container.innerHTML = '';
+            items.forEach(product => {
+                container.innerHTML += `
+                    <div class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 hover:border-emerald-500/50 transition flex flex-col justify-between">
+                        <img src="${product.image}" alt="${product.name}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600';" class="w-full h-64 object-cover">
+                        <div class="p-4 flex flex-col flex-grow justify-between">
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">${product.name}</h4>
+                                <p class="text-emerald-400 font-bold mb-3 text-xl">${product.price} $</p>
+                            </div>
+                            <button onclick="addToCart(${product.id})" class="w-full bg-slate-700 hover:bg-emerald-500 hover:text-slate-950 font-bold py-2.5 rounded-lg text-sm transition">
+                                إضافة للسلة
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterProducts(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active-btn'));
+            document.getElementById(`btn-${category}`).classList.add('active-btn');
+
+            if (category === 'all') {
+                displayProducts(products);
+            } else {
+                displayProducts(products.filter(p => p.category === category));
+            }
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            cart.push(product);
+            updateCartUI();
+            showToast();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const container = document.getElementById('cart-items');
+            container.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = `<p class="text-slate-400 text-center py-6">السلة فارغة حالياً</p>`;
+            } else {
+                cart.forEach((item, index) => {
+                    total += item.price;
+                    container.innerHTML += `
+                        <div class="flex justify-between items-center bg-slate-900 p-3 rounded-lg border border-slate-700">
+                            <div>
+                                <h5 class="font-bold text-sm">${item.name}</h5>
+                                <p class="text-emerald-400 text-xs font-semibold">${item.price} $</p>
+                            </div>
+                            <button onclick="removeFromCart(${index})" class="text-red-400 hover:text-red-300 text-xs bg-red-500/10 px-2.5 py-1 rounded">حذف</button>
+                        </div>
+                    `;
+                });
+            }
+            document.getElementById('cart-total').innerText = total + " $";
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2000);
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-modal').classList.toggle('hidden');
+        }
+
+        function openCheckout() {
+            if (cart.length === 0) {
+                alert("السلة فارغة، يرجى إضافة منتجات أولاً!");
+                return;
+            }
+            toggleCart();
+            document.getElementById('checkout-modal').classList.remove('hidden');
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            alert("تم استلام طلبك بنجاح! شكرًا لتسوقك معنا.");
+            cart = [];
+            updateCartUI();
+            closeCheckout();
+        }
+
+        function showFeatureDetails(type) {
+            const modal = document.getElementById('feature-modal');
+            const title = document.getElementById('feature-title');
+            const desc = document.getElementById('feature-description');
+
+            if (type === 'shipping') {
+                title.innerText = "🚚 سياسة الشحن والتوصيل";
+                desc.innerText = "نوفر خدمة الشحن السريع لجميع المناطق خلال 24 إلى 48 ساعة. الشحن مجاني تماماً لأي طلب تتجاوز قيمته 200 $. للطلبات أقل من ذلك، تضاف رسوم شحن رمزية قدرها 15 $.";
+            } else if (type === 'payment') {
+                title.innerText = "💳 طرق الدفع المتاحة";
+                desc.innerText = "يمكنك اختيار طريقة الدفع الأنسب لك: إما الدفع نقداً عند استلام الطلب وتفحص المنتجات، أو باستخدام بطاقات المدى والبطاقات الائتمانية عبر بوابة دفع آمنة ومشفرة بالكامل.";
+            } else if (type === 'return') {
+                title.innerText = "🔄 سياسة الاستبدال والإرجاع";
+                desc.innerText = "رضاكم هو هدفنا! يمكنك استبدال أو إرجاع أي منتج خلال 14 يوماً من تاريخ الاستلام بشرط أن يكون المنتج بحالته الأصلية وفي غلافه الأصلي مع إبراز فاتورة الشراء.";
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeFeatureModal() {
+            document.getElementById('feature-modal').classList.add('hidden');
+        }
+
+        displayProducts(products);
+    </script>
+</body>
+</html>
