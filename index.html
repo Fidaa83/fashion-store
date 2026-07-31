@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA | متجر الأزياء المتكامل</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-white font-sans">
+
+    <!-- Header / شريط التصفح -->
+    <header class="p-5 border-b border-slate-800 sticky top-0 bg-slate-900/90 backdrop-blur z-40">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-emerald-400">NOVA FASHION</h1>
+            
+            <nav class="hidden md:flex space-x-6 space-x-reverse text-sm text-slate-300">
+                <a href="#" class="hover:text-emerald-400">الرئيسية</a>
+                <a href="#products" class="hover:text-emerald-400">التشكيلة</a>
+                <a href="#features" class="hover:text-emerald-400">خدماتنا</a>
+            </nav>
+
+            <!-- زر سلة التسوق -->
+            <button onclick="toggleCart()" class="relative bg-slate-800 border border-slate-700 px-4 py-2 rounded-lg hover:border-emerald-400 transition flex items-center gap-2">
+                <span>🛒 السلة</span>
+                <span id="cart-count" class="bg-emerald-500 text-slate-950 font-bold text-xs px-2 py-0.5 rounded-full">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section / واجهة العرض -->
+    <section class="text-center py-16 px-4 max-w-4xl mx-auto">
+        <h2 class="text-4xl md:text-6xl font-extrabold mb-4">تشكيلة الموضة الجديدة 2026</h2>
+        <p class="text-slate-400 mb-8">تسوق أحدث التصاميم العالمية لكل العائلة: رجالي، نسائي، وأطفال بأعلى جودة وأفضل الأسعار</p>
+        <a href="#products" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-3 px-8 rounded-full transition inline-block">
+            استكشف التشكيلة الكاملة
+        </a>
+    </section>
+
+    <!-- Features Section / مميزات المتجر -->
+    <section id="features" class="py-8 border-y border-slate-800 max-w-6xl mx-auto px-6 my-6">
+        <div class="grid md:grid-cols-3 gap-6 text-center">
+            <button onclick="showFeatureDetails('shipping')" class="p-6 bg-slate-800/50 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-emerald-500/50 transition text-right md:text-center cursor-pointer group">
+                <div class="text-3xl mb-2 group-hover:scale-110 transition-transform inline-block">🚚</div>
+                <h4 class="font-bold text-lg mb-1 group-hover:text-emerald-400 transition">شحن سريع</h4>
+                <p class="text-slate-400 text-sm">توصيل مجاني لجميع الطلبات فوق 200 $ (اضغط للتفاصيل)</p>
+            </button>
+            <button onclick="showFeatureDetails('payment')" class="p-6 bg-slate-800/50 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-emerald-500/50 transition text-right md:text-center cursor-pointer group">
+                <div class="text-3xl mb-2 group-hover:scale-110 transition-transform inline-block">💳</div>
+                <h4 class="font-bold text-lg mb-1 group-hover:text-emerald-400 transition">دفع آمن ومضمون</h4>
+                <p class="text-slate-400 text-sm">دفع عند الاستلام أو بطاقات الائتمان (اضغط للتفاصيل)</p>
+            </button>
+            <button onclick="showFeatureDetails('return')" class="p-6 bg-slate-800/50 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-emerald-500/50 transition text-right md:text-center cursor-pointer group">
+                <div class="text-3xl mb-2 group-hover:scale-110 transition-transform inline-block">🔄</div>
+                <h4 class="font-bold text-lg mb-1 group-hover:text-emerald-400 transition">سياسة الإرجاع</h4>
+                <p class="text-slate-400 text-sm">إمكانية الاستبدال والإرجاع خلال 14 يوماً (اضغط للتفاصيل)</p>
+            </button>
+        </div>
+    </section>
+
+    <!-- Products Section / قسم المنتجات -->
+    <section id="products" class="py-12 max-w-6xl mx-auto px-6">
+        <h3 class="text-3xl font-bold mb-8 text-center text-emerald-400">جميع المنتجات</h3>
+        
+        <!-- أزرار الفلترة -->
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-4 mb-10">
+            <button id="btn-all" onclick="filterProducts('all')" class="filter-btn active-btn font-bold px-5 py-2.5 rounded-xl text-sm transition">الكل</button>
+            <button id="btn-men" onclick="filterProducts('men')" class="filter-btn font-bold px-5 py-2.5 rounded-xl text-sm transition">رجالي</button>
+            <button id="btn-women" onclick="filterProducts('women')" class="filter-btn font-bold px-5 py-2.5 rounded-xl text-sm transition">نسائي</button>
+            <button id="btn-kids" onclick="filterProducts('kids')" class="filter-btn font-bold px-5 py-2.5 rounded-xl text-sm transition">أطفال</button>
+        </div>
+
+        <!-- شبكة عرض المنتجات -->
+        <div id="product-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- المنتجات تُضاف بـ JS -->
+        </div>
+    </section>
+
+    <!-- Feature Info Modal / نافذة تفاصيل الميزة -->
+    <div id="feature-modal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-800 w-full max-w-md p-6 rounded-2xl border border-slate-700">
+            <div class="flex justify-between items-center pb-3 mb-4 border-b border-slate-700">
+                <h3 id="feature-title" class="text-xl font-bold text-emerald-400"></h3>
+                <button onclick="closeFeatureModal()" class="text-slate-400 hover:text-white text-2xl">&times;</button>
+            </div>
+            <p id="feature-description" class="text-slate-300 text-sm leading-relaxed mb-6"></p>
+            <button onclick="closeFeatureModal()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-2.5 rounded-xl transition">
+                فهمت ذلك
+            </button>
+        </div>
+    </div>
+
+    <!-- Cart Drawer / نافذة السلة -->
+    <div id="cart-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex justify-end">
+        <div class="bg-slate-800 w-full max-w-md h-full p-6 flex flex-col justify-between overflow-y-auto">
+            <div>
+                <div class="flex justify-between items-center pb-4 mb-4 border-b border-slate-700">
+                    <h3 class="text-xl font-bold text-emerald-400">سلة التسوق</h3>
+                    <button onclick="toggleCart()" class="text-slate-400 hover:text-white text-2xl">&times;</button>
+                </div>
+                <div id="cart-items" class="space-y-4">
+                    <!-- عناصر السلة -->
+                </div>
+            </div>
+            <div class="pt-4 border-t border-slate-700">
+                <div class="flex justify-between font-bold text-lg mb-4">
+                    <span>الإجمالي:</span>
+                    <span id="cart-total" class="text-emerald-400">0 $</span>
+                </div>
+                <button id="checkout-btn" onclick="openCheckout()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-3 rounded-xl transition">
+                    متابعة عملية الشراء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal / نافذة إتمام الدفع -->
+    <div id="checkout-modal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-800 w-full max-w-lg p-6 rounded-2xl border border-slate-700">
+            <div class="flex justify-between items-center pb-3 mb-4 border-b border-slate-700">
+                <h3 class="text-xl font-bold text-emerald-400">بيانات الطلب</h3>
+                <button onclick="closeCheckout()" class="text-slate-400 hover:text-white text-2xl">&times;</button>
+            </div>
+            <form id="checkout-form" onsubmit="submitOrder(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm text-slate-300 mb-1">الاسم الكامل</label>
+                    <input type="text" required class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-white focus:outline-none focus:border-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-sm text-slate-300 mb-1">رقم الهاتف</label>
+                    <input type="tel" required class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-white focus:outline-none focus:border-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-sm text-slate-300 mb-1">عنوان التوصيل</label>
+                    <input type="text" required class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-white focus:outline-none focus:border-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-sm text-slate-300 mb-1">طريقة الدفع</label>
+                    <select class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-white focus:outline-none focus:border-emerald-500">
+                        <option>الدفع عند الاستلام (Cash on Delivery)</option>
+                        <option>بطاقة ائتمانية (Credit / Debit Card)</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-3 rounded-xl transition mt-4">
+                    تأكيد وإرسال الطلب
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification / تنبيه الإضافة -->
+    <div id="toast" class="fixed bottom-5 left-5 bg-emerald-500 text-slate-950 px-4 py-2.5 rounded-lg font-bold shadow-lg hidden z-50">
+        تمت إضافة المنتج للسلة!
+    </div>
+
+    <link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+</body>
+</html>

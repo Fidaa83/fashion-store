@@ -1,0 +1,14 @@
+
+        .active-btn {
+            background-color: #10b981 !important;
+            color: #020617 !important;
+        }
+        .filter-btn {
+            background-color: #1e293b;
+            color: #cbd5e1;
+        }
+        .filter-btn:hover {
+            background-color: #334155;
+            color: #ffffff;
+        }
+   
